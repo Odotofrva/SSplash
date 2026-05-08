@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunshine Splash | Lemonade Stand</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    .brand-font {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      letter-spacing: -1px;
+      background: linear-gradient(90deg, #ff9f1c, #ffd84d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #ffd84d, #ff9f1c);
+      box-shadow: 0 14px 28px rgba(255, 159, 28, .28), inset 0 2px 0 rgba(255,255,255,.55);
+      position: relative;
+      overflow: hidden;
+      transform: rotate(-4deg);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .brand-mark::before {
+      content: '';
+      position: absolute;
+      inset: -45%;
+      background: linear-gradient(120deg, transparent 38%, rgba(255,255,255,.55) 50%, transparent 62%);
+      transform: translateX(-100%);
+      animation: logoShine 4.5s ease-in-out infinite;
+    }
+
+    .brand-mark:hover {
+      transform: rotate(0deg) scale(1.07);
+      box-shadow: 0 18px 38px rgba(255, 159, 28, .38), inset 0 2px 0 rgba(255,255,255,.65);
+    }
+
+    .brand-mark span {
+      position: relative;
+      z-index: 1;
+      font-size: 1.45rem;
+      filter: drop-shadow(0 2px 2px rgba(0,0,0,.1));
+    }
+
+    .wordmark {
+      line-height: .95;
+    }
+
+    .wordmark small {
+      display: block;
+      font-size: .62rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: #f97316;
+      font-weight: 800;
+      margin-top: 3px;
+      -webkit-text-fill-color: initial;
+      background: none;
+    }
+
+    @keyframes logoShine {
+      0%, 42% { transform: translateX(-100%) rotate(18deg); }
+      58%, 100% { transform: translateX(100%) rotate(18deg); }
+    }
+
+    :root {
+      --sun: #ffd84d;
+      --orange: #ff9f1c;
+      --pink: #ff5c8a;
+      --blue: #39bdf8;
+      --mint: #4ade80;
+      --cream: #fff8dc;
+      --brown: #8b5a2b;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at top left, rgba(255,216,77,.45), transparent 34%),
+        radial-gradient(circle at top right, rgba(57,189,248,.28), transparent 30%),
+        linear-gradient(180deg, #fff8dc 0%, #fffdf2 42%, #e0f7ff 100%);
+      color: #263238;
+      overflow-x: hidden;
+    }
+
+    .sunburst {
+      background:
+        radial-gradient(circle at center, rgba(255,255,255,.95) 0 11%, transparent 12%),
+        conic-gradient(from 0deg, rgba(255,216,77,.75), rgba(255,159,28,.45), rgba(255,216,77,.75), rgba(255,159,28,.45), rgba(255,216,77,.75));
+      filter: blur(.2px);
+      animation: spin 28s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .floaty {
+      animation: floaty 4s ease-in-out infinite;
+    }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+
+    .pop {
+      transition: transform .22s ease, box-shadow .22s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pop::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,.36), transparent);
+      transform: translateX(-120%);
+      transition: transform .55s ease;
+      pointer-events: none;
+    }
+
+    .pop:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 18px 40px rgba(255,159,28,.18);
+    }
+
+    .pop:hover::after {
+      transform: translateX(120%);
+    }
+
+    .nav-link {
+      position: relative;
+      transition: color .2s ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -7px;
+      width: 100%;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ffd84d, #ff9f1c);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .22s ease;
+    }
+
+    .nav-link:hover::after {
+      transform: scaleX(1);
+    }
+
+    .btn-bounce {
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+
+    .btn-bounce:hover {
+      transform: translateY(-3px) scale(1.025);
+      box-shadow: 0 18px 32px rgba(255,159,28,.24);
+    }
+
+    .btn-bounce:active {
+      transform: translateY(1px) scale(.98);
+    }
+
+    .sticker {
+      transform: rotate(-5deg);
+      box-shadow: 0 12px 24px rgba(0,0,0,.12);
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+
+    .sticker:hover {
+      transform: rotate(0deg) scale(1.05);
+      box-shadow: 0 18px 34px rgba(0,0,0,.16);
+      animation: wiggle .45s ease;
+    }
+
+    .sticker:nth-child(even) {
+      transform: rotate(5deg);
+    }
+
+    @keyframes wiggle {
+      0%, 100% { translate: 0 0; }
+      25% { translate: -3px 0; }
+      75% { translate: 3px 0; }
+    }
+
+    input, select, textarea {
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(255,159,28,.14);
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, .76);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, .8);
+    }
+  </style>
+</head>
+<body class="font-sans">
+  <header class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-xl border-b border-yellow-200/70">
+    <nav class="max-w-7xl mx-auto px-5 py-4 flex items-center justify-between gap-4">
+      <a href="#home" class="flex items-center gap-3 font-black text-xl text-orange-500 group" aria-label="Sunshine Splash home">
+        <span class="brand-mark"><span>🍋</span></span>
+        <span class="wordmark">
+          <span class="brand-font">Sunshine Splash</span>
+          <small>lemonade co.</small>
+        </span>
+      </a>
+      <div class="hidden md:flex items-center gap-6 font-bold text-slate-700">
+        <a href="#menu" class="nav-link hover:text-orange-500">Menu</a>
+        <a href="#flavors" class="nav-link hover:text-orange-500">Flavors</a>
+        <a href="#stickers" class="nav-link hover:text-orange-500">Sticker Hunt</a>
+        <a href="#order" class="nav-link hover:text-orange-500">Order</a>
+      </div>
+      <a href="#order" class="btn-bounce bg-orange-400 hover:bg-orange-500 text-white font-black px-5 py-3 rounded-full shadow-lg shadow-orange-200 transition">Get a Splash</a>
+    </nav>
+  </header>
+
+  <main id="home" class="pt-24">
+    <section class="relative min-h-[86vh] flex items-center overflow-hidden">
+      <div class="absolute -top-28 -right-28 w-[460px] h-[460px] rounded-full sunburst opacity-70"></div>
+      <div class="absolute top-32 left-8 hidden md:block text-6xl floaty">🍋</div>
+      <div class="absolute bottom-20 right-10 hidden md:block text-6xl floaty" style="animation-delay: 1.2s;">🥤</div>
+
+      <div class="max-w-7xl mx-auto px-5 grid lg:grid-cols-2 gap-10 items-center relative z-10">
+        <div class="text-center lg:text-left">
+          <p class="inline-flex items-center gap-2 bg-yellow-200 text-orange-700 font-black px-5 py-2 rounded-full mb-5 shadow-sm">Fresh lemonade stand vibes</p>
+          <h1 class="text-5xl md:text-7xl font-black leading-tight text-slate-900">
+            <span class="brand-font">Sunshine Splash</span>
+            <span class="block text-orange-500">Lemonade</span>
+          </h1>
+          <p class="mt-5 text-2xl md:text-3xl font-black text-pink-500">“Sunshine in Every Sip.”</p>
+          <p class="mt-5 text-lg md:text-xl text-slate-700 max-w-xl mx-auto lg:mx-0">
+            A bright and fun kid-run lemonade stand serving classic sweet lemonade, brown sugar lemonade, and colorful flavor splashes made for sunny days.
+          </p>
+          <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+            <a href="#menu" class="btn-bounce bg-yellow-300 hover:bg-yellow-400 text-slate-900 font-black px-8 py-4 rounded-full shadow-xl transition">View Menu</a>
+            <a href="#stickers" class="btn-bounce bg-white hover:bg-orange-50 text-orange-500 border-2 border-orange-300 font-black px-8 py-4 rounded-full shadow-xl transition">Sticker Hunt</a>
+          </div>
+        </div>
+
+        <div class="relative">
+          <div class="glass rounded-[3rem] p-7 shadow-2xl pop">
+            <div class="aspect-[4/4.6] rounded-[2.4rem] bg-gradient-to-br from-yellow-200 via-orange-100 to-sky-200 grid place-items-center overflow-hidden relative">
+              <div class="absolute top-8 left-8 bg-white/80 px-5 py-3 rounded-full font-black text-orange-500 shadow sticker">Small $5</div>
+              <div class="absolute bottom-8 right-8 bg-white/80 px-5 py-3 rounded-full font-black text-pink-500 shadow sticker">Large $7</div>
+              <div class="text-center px-8">
+                <div class="text-9xl mb-4 floaty">🍋</div>
+                <h2 class="text-4xl md:text-5xl font-black text-slate-900">Cold. Sweet. Fresh.</h2>
+                <p class="mt-4 text-lg font-bold text-slate-600">Add your favorite splash flavor for just $2.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-5">
+      <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-10 items-center">
+        
+        <!-- Image Placeholder -->
+        <div class="relative">
+          <div class="rounded-[2.5rem] bg-gradient-to-br from-yellow-200 via-orange-100 to-pink-100 aspect-square flex items-center justify-center shadow-2xl pop">
+            <div class="text-center px-6">
+              <div class="text-6xl mb-4">📸</div>
+              <p class="font-black text-slate-700">Kid Photo Placeholder</p>
+              <p class="text-sm text-slate-500 mt-2">Replace this with your picture</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- About Content -->
+        <div>
+          <p class="font-black text-orange-500 uppercase tracking-widest">About The Founder</p>
+          <h2 class="text-4xl md:text-5xl font-black mt-2 text-slate-900">
+            Meet the face behind <span class="brand-font">Sunshine Splash</span>
+          </h2>
+          <p class="mt-6 text-lg text-slate-700">
+            This lemonade stand is powered by a young entrepreneur with a big dream and an even bigger smile. With creativity, confidence, and a love for making people happy, this journey started with one simple idea — serve something refreshing and make every customer feel special.
+          </p>
+          <p class="mt-4 text-lg text-slate-700">
+            From mixing flavors to greeting every customer, this is more than just lemonade — it's about learning, growing, and building something amazing from the ground up.
+          </p>
+          
+          <div class="mt-6 flex flex-wrap gap-3">
+            <span class="bg-yellow-200 text-yellow-800 px-4 py-2 rounded-full font-bold">Young Entrepreneur</span>
+            <span class="bg-orange-200 text-orange-800 px-4 py-2 rounded-full font-bold">Creative</span>
+            <span class="bg-pink-200 text-pink-800 px-4 py-2 rounded-full font-bold">Community Focused</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="menu" class="py-20 px-5">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto">
+          <p class="font-black text-orange-500 uppercase tracking-widest">The Splash Menu</p>
+          <h2 class="text-4xl md:text-5xl font-black mt-2 text-slate-900">Pick your size, then add your sunshine.</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 mt-12">
+          <div class="bg-white rounded-[2rem] p-8 shadow-xl border-4 border-yellow-200 pop">
+            <div class="text-6xl mb-5">🥤</div>
+            <h3 class="text-3xl font-black text-slate-900">Small Splash</h3>
+            <p class="text-slate-600 mt-3 text-lg">Perfect for a quick cool-down and a sweet sunny sip.</p>
+            <p class="text-5xl font-black text-orange-500 mt-6">$5</p>
+          </div>
+
+          <div class="bg-white rounded-[2rem] p-8 shadow-xl border-4 border-sky-200 pop">
+            <div class="text-6xl mb-5">🍹</div>
+            <h3 class="text-3xl font-black text-slate-900">Large Splash</h3>
+            <p class="text-slate-600 mt-3 text-lg">More lemonade, more flavor, more sunshine in every sip.</p>
+            <p class="text-5xl font-black text-blue-500 mt-6">$7</p>
+          </div>
+        </div>
+
+        <div class="mt-8 bg-orange-50 border-2 border-orange-200 rounded-[2rem] p-6 text-center">
+          <p class="text-xl font-black text-slate-800">Classic Sweet or Brown Sugar</p>
+          <p class="text-slate-600 mt-2">Add Brown Sugar sweetness for <span class="font-black text-orange-500">$0.50</span>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="flavors" class="py-20 px-5 bg-white/55">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto">
+          <p class="font-black text-pink-500 uppercase tracking-widest">Splash Flavors</p>
+          <h2 class="text-4xl md:text-5xl font-black mt-2 text-slate-900">Add a splash of flavor for $2.</h2>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-12">
+          <div class="bg-white rounded-3xl p-6 shadow-lg text-center pop"><div class="text-5xl">🍓</div><h3 class="font-black text-xl mt-3">Strawberry</h3></div>
+          <div class="bg-white rounded-3xl p-6 shadow-lg text-center pop"><div class="text-5xl">🥭</div><h3 class="font-black text-xl mt-3">Mango</h3></div>
+          <div class="bg-white rounded-3xl p-6 shadow-lg text-center pop"><div class="text-5xl">🍑</div><h3 class="font-black text-xl mt-3">Peach</h3></div>
+          <div class="bg-white rounded-3xl p-6 shadow-lg text-center pop"><div class="text-5xl">🫐</div><h3 class="font-black text-xl mt-3">Blueberry</h3></div>
+          <div class="bg-white rounded-3xl p-6 shadow-lg text-center pop"><div class="text-5xl">🌿</div><h3 class="font-black text-xl mt-3">Mint</h3></div>
+          <div class="bg-white rounded-3xl p-6 shadow-lg text-center pop"><div class="text-5xl">🥥</div><h3 class="font-black text-xl mt-3">Coconut</h3></div>
+          <div class="bg-white rounded-3xl p-6 shadow-lg text-center pop"><div class="text-5xl">🫚</div><h3 class="font-black text-xl mt-3">Ginger</h3></div>
+          <div class="bg-white rounded-3xl p-6 shadow-lg text-center pop"><div class="text-5xl">🥒</div><h3 class="font-black text-xl mt-3">Cucumber</h3></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="stickers" class="py-20 px-5">
+      <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-10 items-center">
+        <div>
+          <p class="font-black text-blue-500 uppercase tracking-widest">Marketing Idea</p>
+          <h2 class="text-4xl md:text-5xl font-black mt-2 text-slate-900">Splash Sticker Hunt</h2>
+          <p class="mt-5 text-lg text-slate-700">
+            Post content with hidden <span class="brand-font">Sunshine Splash</span> stickers around the stand, table, cups, or signs. Customers who find the sticker get a reward.
+          </p>
+          <div class="mt-7 grid sm:grid-cols-2 gap-4">
+            <div class="bg-white rounded-3xl p-6 shadow-xl border-2 border-yellow-200">
+              <h3 class="text-2xl font-black text-orange-500">$1 Off</h3>
+              <p class="mt-2 font-bold text-slate-600">Find a sticker and get $1 off a Large Splash.</p>
+            </div>
+            <div class="bg-white rounded-3xl p-6 shadow-xl border-2 border-sky-200">
+              <h3 class="text-2xl font-black text-blue-500">Free Flavor</h3>
+              <p class="mt-2 font-bold text-slate-600">Find a sticker and get a free flavor upgrade.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div class="sticker bg-yellow-300 rounded-3xl p-7 text-center font-black text-2xl">🍋<br />Splash Squad</div>
+          <div class="sticker bg-pink-300 rounded-3xl p-7 text-center font-black text-2xl">🌈<br />Flavor Finder</div>
+          <div class="sticker bg-sky-300 rounded-3xl p-7 text-center font-black text-2xl">☀️<br />Sunny Sip</div>
+          <div class="sticker bg-green-300 rounded-3xl p-7 text-center font-black text-2xl">🥤<br />Big Splash</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="order" class="py-20 px-5 bg-gradient-to-br from-orange-100 to-yellow-100">
+      <div class="max-w-4xl mx-auto bg-white rounded-[2.5rem] p-7 md:p-10 shadow-2xl">
+        <div class="text-center">
+          <p class="font-black text-orange-500 uppercase tracking-widest">Order Form</p>
+          <h2 class="text-4xl md:text-5xl font-black mt-2 text-slate-900">Plan your perfect Splash.</h2>
+          <p class="mt-4 text-slate-600">This sample form can be connected later to email, Google Forms, Stripe, or a full checkout system.</p>
+        </div>
+
+        <form class="mt-10 grid gap-5" onsubmit="event.preventDefault(); showThanks();">
+          <div class="grid md:grid-cols-2 gap-5">
+            <label class="font-bold">Name
+              <input required type="text" placeholder="Customer name" class="mt-2 w-full rounded-2xl border-2 border-yellow-200 px-4 py-3 outline-none focus:border-orange-400" />
+            </label>
+            <label class="font-bold">Size
+              <select class="mt-2 w-full rounded-2xl border-2 border-yellow-200 px-4 py-3 outline-none focus:border-orange-400">
+                <option>Small Splash - $5</option>
+                <option>Large Splash - $7</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-5">
+            <label class="font-bold">Flavor Add-On
+              <select class="mt-2 w-full rounded-2xl border-2 border-yellow-200 px-4 py-3 outline-none focus:border-orange-400">
+                <option>No extra flavor</option>
+                <option>Strawberry +$2</option>
+                <option>Mango +$2</option>
+                <option>Peach +$2</option>
+                <option>Blueberry +$2</option>
+                <option>Mint +$2</option>
+                <option>Coconut +$2</option>
+                <option>Ginger +$2</option>
+                <option>Cucumber +$2</option>
+              </select>
+            </label>
+            <label class="font-bold">Sweet Style
+              <select class="mt-2 w-full rounded-2xl border-2 border-yellow-200 px-4 py-3 outline-none focus:border-orange-400">
+                <option>Classic Sweet</option>
+                <option>Brown Sugar +$0.50</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="font-bold">Special Notes
+            <textarea rows="4" placeholder="Example: extra ice, no mint, pickup time, etc." class="mt-2 w-full rounded-2xl border-2 border-yellow-200 px-4 py-3 outline-none focus:border-orange-400"></textarea>
+          </label>
+
+          <button class="btn-bounce bg-orange-400 hover:bg-orange-500 text-white font-black text-lg px-8 py-4 rounded-full shadow-xl transition" type="submit">Send Splash Request</button>
+          <p id="thanks" class="hidden text-center font-black text-green-600 text-xl">Thank you! Your <span class="brand-font">Sunshine Splash</span> request is ready.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-10 px-5 bg-slate-900 text-white text-center">
+    <h2 class="text-3xl font-black text-yellow-300"><span class="brand-font">Sunshine Splash</span></h2>
+    <p class="mt-2 text-white/70">Sunshine in Every Sip.</p>
+    <p class="mt-5 text-white/50 text-sm">Kid-friendly lemonade stand landing page template.</p>
+  </footer>
+
+  <script>
+    function showThanks() {
+      const thanks = document.getElementById('thanks');
+      thanks.classList.remove('hidden');
+      thanks.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  </script>
+</body>
+</html>
